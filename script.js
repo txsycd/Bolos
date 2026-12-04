@@ -26,69 +26,66 @@ const money = (n) => new Intl.NumberFormat(CONFIG.locale, {
 
 let uidCounter = 0;
 
-/* ---------- Ilustración de bolo (SVG generativo) ---------- */
-function boloSVG(f) {
+/* ---------- Ilustración de marciano (SVG generativo) ---------- */
+function marcianoSVG(f) {
   const uid = 'b' + (++uidCounter);
 
-  const bits = [
-    [78, 104, 5], [118, 88, 3.4], [158, 116, 4.6], [92, 148, 3],
-    [142, 162, 5.2], [76, 192, 4], [122, 208, 3.6], [160, 204, 3],
-    [100, 236, 4.4], [148, 246, 3.2],
-  ].map(([cx, cy, r], i) =>
-    `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f.bit}" opacity="${i % 2 ? .34 : .5}"/>`
+  // Marciano clásico: rectángulo largo, un poco más grueso, sin sellado.
+  const body = 'M103 40Q103 37 106 37H134Q137 37 137 40V258Q137 261 134 261H106Q103 261 103 258Z';
+
+  const pulp = [
+    [109, 74, 2.5, 1.8, -18], [131, 96, 2.2, 1.6, 22], [110, 122, 2.4, 1.7, 10],
+    [131, 148, 2.7, 1.9, -12], [109, 174, 2.5, 1.8, 24], [130, 200, 2.2, 1.6, -8],
+    [110, 224, 2.4, 1.7, 16], [131, 242, 2.1, 1.5, -18],
+  ].map(([cx, cy, rx, ry, rot], i) =>
+    `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${cx} ${cy})" fill="${f.bit}" opacity="${i % 3 ? .34 : .48}"/>`
   ).join('');
 
-  const crimps = [70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170]
-    .map((x) => `<path d="M${x} 21v16"/>`).join('');
+  const drops = [
+    [105, 86, 1.2], [104, 134, 1.1], [105, 182, 1.2], [135, 106, 1.1],
+    [136, 156, 1.2], [135, 212, 1.1], [105, 236, 1], [135, 246, 1],
+  ].map(([cx, cy, r]) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" opacity=".5"/>`).join('');
 
   return `
   <svg viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
-      <linearGradient id="juice-${uid}" x1=".12" y1="0" x2=".82" y2="1">
-        <stop offset="0" stop-color="${f.light}"/>
-        <stop offset=".42" stop-color="${f.base}"/>
+      <linearGradient id="tube-${uid}" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="${f.dark}"/>
+        <stop offset=".13" stop-color="${f.base}"/>
+        <stop offset=".32" stop-color="${f.light}"/>
+        <stop offset=".48" stop-color="${f.base}"/>
+        <stop offset=".9" stop-color="${f.base}"/>
         <stop offset="1" stop-color="${f.dark}"/>
       </linearGradient>
-      <linearGradient id="seal-${uid}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="${f.sealLight}"/>
-        <stop offset="1" stop-color="${f.seal}"/>
+      <linearGradient id="shine-${uid}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".8"/>
+        <stop offset=".7" stop-color="#fff" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
       </linearGradient>
-      <radialGradient id="frost-${uid}" cx=".28" cy=".06" r=".95">
-        <stop offset="0" stop-color="#fff" stop-opacity=".62"/>
-        <stop offset=".55" stop-color="#fff" stop-opacity=".12"/>
+      <radialGradient id="frost-${uid}" cx=".3" cy=".05" r=".9">
+        <stop offset="0" stop-color="#fff" stop-opacity=".45"/>
         <stop offset="1" stop-color="#fff" stop-opacity="0"/>
       </radialGradient>
-      <linearGradient id="shine-${uid}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#fff" stop-opacity=".7"/>
-        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-      </linearGradient>
       <clipPath id="clip-${uid}">
-        <path d="M80 14H160Q180 14 180 36V260Q180 286 154 286H86Q60 286 60 260V36Q60 14 80 14Z"/>
+        <path d="${body}"/>
       </clipPath>
     </defs>
 
-    <ellipse cx="120" cy="293" rx="50" ry="7" fill="#0E2A2B" opacity=".14"/>
+    <ellipse cx="120" cy="274" rx="17" ry="4" fill="#0E2A2B" opacity=".13"/>
 
-    <path d="M80 14H160Q180 14 180 36V260Q180 286 154 286H86Q60 286 60 260V36Q60 14 80 14Z" fill="url(#juice-${uid})"/>
+    <path d="${body}" fill="url(#tube-${uid})"/>
 
     <g clip-path="url(#clip-${uid})">
-      <circle cx="84" cy="118" r="42" fill="#fff" opacity=".10"/>
-      <circle cx="156" cy="198" r="50" fill="${f.dark}" opacity=".16"/>
-      ${bits}
-      <rect x="60" y="14" width="120" height="272" fill="url(#frost-${uid})"/>
-      <rect x="72" y="58" width="11" height="150" rx="5.5" fill="url(#shine-${uid})" opacity=".55"/>
-      <circle cx="158" cy="76" r="3" fill="#fff" opacity=".5"/>
-      <circle cx="146" cy="94" r="1.8" fill="#fff" opacity=".45"/>
-      <circle cx="168" cy="104" r="1.4" fill="#fff" opacity=".4"/>
+      ${pulp}
+      <rect x="103" y="37" width="34" height="224" fill="url(#frost-${uid})"/>
+      <rect x="108" y="52" width="5" height="190" rx="2.5" fill="url(#shine-${uid})" opacity=".5"/>
+      <path d="M114 48v202" stroke="#fff" stroke-opacity=".12" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M131 48v202" stroke="#fff" stroke-opacity=".16" stroke-width="1.6" stroke-linecap="round"/>
+      ${drops}
+      <text x="120" y="214" text-anchor="middle" font-family="Manrope, sans-serif" font-size="5.2" font-weight="700" letter-spacing="1.2" fill="#0E2A2B" opacity=".28">BOLO'S</text>
     </g>
 
-    <rect x="60" y="14" width="120" height="28" rx="14" fill="url(#seal-${uid})"/>
-    <g stroke="#fff" stroke-opacity=".22" stroke-width="1.4">${crimps}</g>
-    <rect x="60" y="14" width="120" height="28" rx="14" fill="none" stroke="#0E2A2B" stroke-opacity=".10"/>
-
-    <text x="120" y="266" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8" font-weight="700" letter-spacing="2.8" fill="#0E2A2B" opacity=".34">BOLO'S</text>
-
-    <path d="M80 14H160Q180 14 180 36V260Q180 286 154 286H86Q60 286 60 260V36Q60 14 80 14Z" fill="none" stroke="#0E2A2B" stroke-opacity=".12" stroke-width="2"/>
+    <path d="${body}" fill="none" stroke="#0E2A2B" stroke-opacity=".12" stroke-width="2"/>
   </svg>`;
 }
 
@@ -100,7 +97,7 @@ const FLAVORS = [
     nombre: 'Lúcuma',
     leche: true,
     desc: 'Lúcuma peruana de verdad, cremosa y con ese aroma dulce que no se parece a nada. Nuestro sabor insignia.',
-    precio: 3.5,
+    precio: 3,
     badge: 'Insignia',
     tint: '#FFF1DC',
     light: '#FFD98F', base: '#F5A623', dark: '#B86B00',
@@ -111,8 +108,7 @@ const FLAVORS = [
     nombre: 'Fresa',
     leche: true,
     desc: 'Fresa madura con leche entera: cremosa, dulce y con pedacitos de fruta. El que piden los niños (y los no tan niños).',
-    precio: 3.5,
-    badge: 'Más vendido',
+    precio: 3,
     tint: '#FFE9EE',
     light: '#FFD0DC', base: '#F2547A', dark: '#B92A50',
     bit: '#FFE4EB', sealLight: '#FF8FA8', seal: '#C73055',
@@ -122,8 +118,7 @@ const FLAVORS = [
     nombre: 'Chocolate',
     leche: true,
     desc: 'Chocolate con leche bien cargado y textura de helado de verdad. Para los que no negocian el postre.',
-    precio: 3.5,
-    badge: 'Nuevo',
+    precio: 3,
     tint: '#F4E9E1',
     light: '#C08B66', base: '#7B4A2B', dark: '#3E2110',
     bit: '#E3C4A9', sealLight: '#9A6A47', seal: '#3A1E0E',
@@ -135,7 +130,7 @@ const FLAVORS = [
     nombre: 'Mango',
     leche: false,
     desc: 'Mango maduro, dulce y con un final ácido que refresca. Jugo puro congelado, sin leche y sin culpa.',
-    precio: 3,
+    precio: 2.5,
     tint: '#FFF0D4',
     light: '#FFE29A', base: '#FFB020', dark: '#D97A00',
     bit: '#FFF3C9', sealLight: '#FFC95C', seal: '#C96F00',
@@ -145,7 +140,7 @@ const FLAVORS = [
     nombre: 'Maracuyá',
     leche: false,
     desc: 'Maracuyá intenso y aromático, con semillitas que hacen crrr. Ácido, fresco y peligrosamente adictivo.',
-    precio: 3,
+    precio: 2.5,
     tint: '#FFEAD8',
     light: '#FFD08A', base: '#FF8A3D', dark: '#C24E00',
     bit: '#FFF0D6', sealLight: '#FFA868', seal: '#B84800',
@@ -155,7 +150,7 @@ const FLAVORS = [
     nombre: 'Fresa sin leche',
     leche: false,
     desc: 'La misma fresa de verdad, pero en versión jugo: sin leche, más liviana y bien refrescante.',
-    precio: 3,
+    precio: 2.5,
     tint: '#FFEFF2',
     light: '#FFC0C8', base: '#F04B63', dark: '#B01430',
     bit: '#FFDCE1', sealLight: '#FF8494', seal: '#A8102B',
@@ -168,19 +163,19 @@ const COMBOS = [
     nombre: 'Pack Refri',
     cantidad: 6,
     kicker: 'Para probar',
-    desc: 'Seis bolos, seis sabores distintos. La forma más rápida de encontrar tu favorito.',
-    precio: 19,
-    features: ['Eliges los 6 sabores', 'Sale S/ 3.17 por bolo', 'Ideal para estrenar la refri'],
+    desc: 'Seis marcianos, seis sabores distintos. La forma más rápida de encontrar tu favorito.',
+    precio: 16,
+    features: ['Eliges los 6 sabores', 'Sale S/ 2.67 por marciano', 'Ideal para estrenar la refri'],
   },
   {
     id: 'pack12',
     nombre: 'Pack Fiesta',
     cantidad: 12,
     kicker: 'Para compartir',
-    desc: 'Doce bolos a elección para cumpleaños, junta o domingo de piscina. No falla.',
-    precio: 37,
-    antes: 39,
-    features: ['Eliges los sabores', 'Sale S/ 3.08 por bolo', 'Envío gratis incluido'],
+    desc: 'Doce marcianos a elección para cumpleaños, junta o domingo de piscina. No falla.',
+    precio: 31,
+    antes: 33,
+    features: ['Eliges los sabores', 'Sale S/ 2.58 por marciano', 'Envío gratis incluido'],
     destacado: true,
     tag: 'Envío gratis',
   },
@@ -189,10 +184,10 @@ const COMBOS = [
     nombre: 'Pack Kiosco',
     cantidad: 24,
     kicker: 'Para kioscos y eventos',
-    desc: 'Veinticuatro bolos para eventos, oficinas o para no volver a abrir el freezer vacío.',
-    precio: 70,
-    antes: 78,
-    features: ['Sale S/ 2.92 por bolo', 'Boleta o factura para empresas', 'Entrega coordinada'],
+    desc: 'Veinticuatro marcianos para eventos, oficinas o para no volver a abrir el freezer vacío.',
+    precio: 58,
+    antes: 66,
+    features: ['Sale S/ 2.42 por marciano', 'Boleta o factura para empresas', 'Entrega coordinada'],
   },
 ];
 
@@ -200,15 +195,15 @@ const COMBOS = [
 const QUOTES = [];
 
 const CATALOG = new Map();
-FLAVORS.forEach((f) => CATALOG.set(f.id, { ...f, tipo: 'bolo', detalle: 'Bolo suelto' }));
+FLAVORS.forEach((f) => CATALOG.set(f.id, { ...f, tipo: 'marciano', detalle: 'Marciano suelto' }));
 COMBOS.forEach((c) => CATALOG.set(c.id, { ...c, tipo: 'combo', detalle: `Pack x${c.cantidad}` }));
 
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 
 /* ---------- Render: arte del hero y la historia ---------- */
-$$('[data-bolo]').forEach((el) => {
-  const f = FLAVORS.find((x) => x.id === el.dataset.bolo);
-  if (f) el.innerHTML = boloSVG(f);
+$$('[data-marciano]').forEach((el) => {
+  const f = FLAVORS.find((x) => x.id === el.dataset.marciano);
+  if (f) el.innerHTML = marcianoSVG(f);
 });
 
 /* ---------- Render: sabores ---------- */
@@ -217,7 +212,7 @@ if (flavorsGrid) {
   flavorsGrid.innerHTML = FLAVORS.map((f, i) => `
     <article class="flavor reveal" style="--d:${i * 55}ms">
       ${f.badge ? `<span class="flavor__badge">${f.badge}</span>` : ''}
-      <div class="flavor__art" style="--tint:${f.tint}">${boloSVG(f)}</div>
+      <div class="flavor__art" style="--tint:${f.tint}">${marcianoSVG(f)}</div>
       <div class="flavor__body">
         <span class="flavor__tag flavor__tag--${f.leche ? 'con' : 'sin'}">${f.leche ? 'Con leche' : 'Sin leche'}</span>
         <h3>${f.nombre}</h3>
@@ -287,7 +282,7 @@ if (quotesGrid) {
 $$('[data-envio-gratis]').forEach((el) => { el.textContent = money(CONFIG.envioGratisDesde); });
 
 /* ---------- Carrito ---------- */
-const CART_KEY = 'bolos_carrito_v1';
+const CART_KEY = 'bolos_marcianos_v1';
 const drawer = $('#drawer');
 const overlay = $('#overlay');
 const cartItemsEl = $('#cartItems');
@@ -330,9 +325,9 @@ function cartLines() {
 
 function thumbHTML(p) {
   if (p.tipo === 'combo') {
-    return `${boloSVG(FLAVORS[0])}<span class="cart-item__qtytag">x${p.cantidad}</span>`;
+    return `${marcianoSVG(FLAVORS[0])}<span class="cart-item__qtytag">x${p.cantidad}</span>`;
   }
-  return boloSVG(p);
+  return marcianoSVG(p);
 }
 
 function esRetiro() {
@@ -404,7 +399,7 @@ function renderCart() {
     freeBarEl.style.width = pct + '%';
 
     if (count === 0) {
-      freeMsgEl.innerHTML = 'Suma bolos para tu envío gratis';
+      freeMsgEl.innerHTML = 'Suma marcianos para tu envío gratis';
     } else if (retiro) {
       freeMsgEl.innerHTML = 'Retiro en tienda: <strong>sin costo de delivery</strong>';
     } else if (falta > 0) {
@@ -595,7 +590,7 @@ if (form) {
 
 /* ---------- Links directos a WhatsApp ---------- */
 $$('[data-wa]').forEach((el) => {
-  const texto = `¡Hola ${CONFIG.marca}! Vi la web y quiero pedir bolos 🍓`;
+  const texto = `¡Hola ${CONFIG.marca}! Vi la web y quiero pedir marcianos 🍓`;
   el.setAttribute('href', `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`);
   el.setAttribute('target', '_blank');
   el.setAttribute('rel', 'noopener');

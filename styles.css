@@ -746,7 +746,7 @@ h1 em, h2 em {
 }
 
 .flavor__art svg {
-  width: 148px;
+  width: 176px;
   height: auto;
   transform: rotate(-4deg);
   filter: drop-shadow(0 16px 20px rgba(14, 42, 43, .16));

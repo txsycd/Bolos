@@ -1,6 +1,6 @@
-# Bolo's · Landing de helados de bolsita
+# Bolo's · Landing de marcianos de fruta
 
-Sitio web estático (HTML + CSS + JavaScript, sin dependencias ni instalación) para vender bolos: helados de fruta congelados en bolsita, con más fruta y más jugo que el bolo promedio. Muestra los sabores, arma packs, calcula el envío gratis y envía el pedido por WhatsApp.
+Sitio web estático (HTML + CSS + JavaScript, sin dependencias ni instalación) para vender marcianos: helados de fruta congelados en bolsita, con más fruta y más jugo que el marciano común. Muestra los sabores, arma packs, calcula el envío gratis y envía el pedido por WhatsApp.
 
 ## Ver la página
 
@@ -45,7 +45,7 @@ En `script.js`, dentro de `FLAVORS`, cada producto tiene:
   badge: 'Insignia',         // opcional
   tint: '#FFF1DC',           // fondo de la tarjeta
   light: '#FFD98F',          // brillo del jugo
-  base: '#F5A623',           // color principal del bolo
+  base: '#F5A623',           // color principal del marciano
   dark: '#B86B00',           // sombra del jugo
   bit: '#FFEBC4',            // pedacitos de fruta
   sealLight: '#FFC46B',      // sellado superior
@@ -55,7 +55,7 @@ En `script.js`, dentro de `FLAVORS`, cada producto tiene:
 
 El campo `leche` pinta la etiqueta **Con leche / Sin leche** de cada tarjeta y te sirve para mantener el catálogo en 3 y 3.
 
-Los colores pintan la ilustración SVG de la bolsita. Si más adelante tienes fotos reales, se pueden reemplazar por imágenes.
+Los colores pintan la ilustración SVG del marciano. Si más adelante tienes fotos reales, se pueden reemplazar por imágenes.
 
 ### 4. Packs y envío gratis
 
@@ -72,7 +72,7 @@ Los colores pintan la ilustración SVG de la bolsita. Si más adelante tienes fo
 
 ## Cómo funciona el pedido
 
-1. El cliente agrega bolos sueltos o packs.
+1. El cliente agrega marcianos sueltos o packs.
 2. El carrito se guarda en el navegador (`localStorage`), así no pierde el pedido si cierra la página.
 3. Completa nombre, tipo de entrega y dirección.
 4. Al confirmar, se abre WhatsApp con el resumen del pedido y el total ya escrito.
@@ -96,7 +96,7 @@ script.js    → productos, carrito, WhatsApp y configuración
 
 ## Ideas para la próxima iteración
 
-- Reemplazar las ilustraciones por fotos reales de los bolos (venden mucho más).
+- Reemplazar las ilustraciones por fotos reales de los marcianos (venden mucho más).
 - Confirmar sabores, precios y zona de entrega reales.
 - Sumar Instagram con fotos del proceso y del freezer.
 - Conectar Google Analytics o Meta Pixel para medir campañas.
